@@ -1,0 +1,171 @@
+﻿@page "/organizador-nuvem"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.Forms
+@using Organizador_Arquivos.Components.Models
+
+<div class="organizador-page">
+
+    <div class="organizador-container">
+
+        <div class="organizador-header">
+            <div>
+                <h1>Organizador em Nuvem</h1>
+                <p>Organize seus arquivos diretamente no Google Drive por nome ou por data.</p>
+            </div>
+
+            <button class="btn-voltar" @onclick="Cancelar">
+                ← Voltar
+            </button>
+        </div>
+
+        <div class="cloud-status-card">
+            <div>
+                <span class="cloud-label">Google Drive</span>
+                <strong class="cloud-status @(Modelo.Google_Drive_Conectado ? "connected" : "disconnected")">
+                    @StatusGoogleDrive
+                </strong>
+            </div>
+
+            <button class="btn-secondary" type="button" @onclick="ConectarGoogleDrive">
+                Conectar Google Drive
+            </button>
+        </div>
+
+        <div class="organizador-card">
+
+            <div class="form-grid">
+
+                <div class="form-group form-full">
+                    <label>Pasta do Google Drive onde estão os arquivos</label>
+
+                    <div class="input-with-button">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Ex: Comprovantes Pix / Anexos / 2026"
+                               @bind="Modelo.Pasta_Google_Drive" />
+
+                        <button class="btn-secondary" type="button">
+                            Selecionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label>Arquivo de exemplo</label>
+
+                    <div class="input-with-button">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Ex: comprovante_pix_exemplo.pdf"
+                               @bind="Modelo.Arquivo_Exemplo" />
+
+                        <button class="btn-secondary" type="button">
+                            Selecionar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label>Forma de organização</label>
+
+                    <InputRadioGroup @bind-Value="Modelo.Tipo_Organizacao">
+
+                        <div class="radio-card-group">
+
+                            <label class="radio-card @(Modelo.Tipo_Organizacao == "Data" ? "selected" : "")">
+                                <InputRadio Value="@("Data")" />
+
+                                <div>
+                                    <strong>Por data</strong>
+                                    <span>Organiza os arquivos do Google Drive usando dia, mês e/ou ano.</span>
+                                </div>
+                            </label>
+
+                            <label class="radio-card @(Modelo.Tipo_Organizacao == "Nome" ? "selected" : "")">
+                                <InputRadio Value="@("Nome")" />
+
+                                <div>
+                                    <strong>Por nome</strong>
+                                    <span>Cria pastas no Drive com base no nome identificado no documento.</span>
+                                </div>
+                            </label>
+
+                        </div>
+
+                    </InputRadioGroup>
+                </div>
+
+                @if (MostrarCamposData)
+                {
+                    <div class="form-group form-full">
+                        <label>Como deseja organizar por data?</label>
+
+                        <div class="date-options-grid">
+
+                            <label class="date-option-card @(Modelo.Organizar_Por_Dia ? "selected" : "")">
+                                <input type="checkbox" @bind="Modelo.Organizar_Por_Dia" />
+
+                                <div>
+                                    <strong>Dia</strong>
+                                    <span>Cria pastas por dia dentro do Google Drive.</span>
+                                </div>
+                            </label>
+
+                            <label class="date-option-card @(Modelo.Organizar_Por_Mes ? "selected" : "")">
+                                <input type="checkbox" @bind="Modelo.Organizar_Por_Mes" />
+
+                                <div>
+                                    <strong>Mês</strong>
+                                    <span>Cria pastas por mês dentro do Google Drive.</span>
+                                </div>
+                            </label>
+
+                            <label class="date-option-card @(Modelo.Organizar_Por_Ano ? "selected" : "")">
+                                <input type="checkbox" @bind="Modelo.Organizar_Por_Ano" />
+
+                                <div>
+                                    <strong>Ano</strong>
+                                    <span>Cria pastas por ano dentro do Google Drive.</span>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="actions">
+                <button class="btn-primary" @onclick="OrganizarArquivos">
+                    Organizar no Google Drive
+                </button>
+
+                <button class="btn-cancel" @onclick="Cancelar">
+                    Cancelar
+                </button>
+            </div>
+
+        </div>
+
+        <div class="status-grid">
+
+            <div class="status-card">
+                <span class="status-number">@Modelo.Arquivos_Encontrados</span>
+                <span class="status-label">Arquivos encontrados</span>
+            </div>
+
+            <div class="status-card">
+                <span class="status-number">@Modelo.Arquivos_Lidos</span>
+                <span class="status-label">Arquivos lidos</span>
+            </div>
+
+            <div class="status-card">
+                <span class="status-number">@Modelo.Arquivos_Movidos</span>
+                <span class="status-label">Arquivos movidos no Drive</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

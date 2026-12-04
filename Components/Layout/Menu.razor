@@ -1,0 +1,89 @@
+﻿@page "/"
+@rendermode InteractiveServer
+
+<div class="page-container">
+
+    <div class="main-panel">
+
+        <div class="cards-container">
+
+            <div class="option-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        🖥️
+                    </div>
+
+                    <div class="card-title">
+                        <span>ARMAZENAMENTO</span>
+                        <span>LOCAL</span>
+                    </div>
+                </div>
+
+                <p class="card-description">
+                    Acesse e organize arquivos em sua máquina
+                </p>
+
+                <button class="primary-button" @onclick="AbrirLocal">
+                    Explorar Local
+                </button>
+            </div>
+
+            <div class="option-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        ☁️
+                    </div>
+
+                    <div class="card-title">
+                        <span>ARMAZENAMENTO</span>
+                        <span>EM NUVEM</span>
+                    </div>
+                </div>
+
+                <p class="card-description">
+                    Gerencie e sincronize arquivos na nuvem
+                </p>
+
+                <button class="primary-button" @onclick="AbrirNuvem">
+                    Explorar Nuvem
+                </button>
+            </div>
+
+            <div class="option-card">
+                <div class="card-header">
+                    <div class="icon-box">
+                        📄
+                    </div>
+
+                    <div class="card-title">
+                        <span>UNIFICAR</span>
+                        <span>PDFS</span>
+                    </div>
+                </div>
+
+                <p class="card-description">
+                    Selecione uma pasta e una vários arquivos PDF em um único documento.
+                </p>
+
+                <button class="primary-button" @onclick="AbrirUnificarArquivos">
+                    Unificar PDFs
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bar">
+        <div></div>
+
+        <div class="status">
+            Status do Sistema: <span>OK</span>
+        </div>
+
+        <button class="settings-button" @onclick="AbrirAjustes">
+            ⚙️ Ajustes
+        </button>
+    </div>
+
+</div>

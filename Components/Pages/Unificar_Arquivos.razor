@@ -1,0 +1,184 @@
+﻿@page "/unificar-arquivos"
+@rendermode InteractiveServer
+
+<div class="organizador-page">
+
+    <div class="organizador-container">
+
+        <div class="organizador-header">
+            <div>
+                <h1>Unificar Arquivos PDF</h1>
+                <p>Selecione uma pasta com arquivos PDF e gere um único documento final.</p>
+            </div>
+
+            <button class="btn-voltar" @onclick="Cancelar">
+                ← Voltar
+            </button>
+        </div>
+
+        <div class="organizador-card">
+
+            <div class="form-grid">
+
+                <div class="form-group form-full">
+                    <label>Pasta onde estão os PDFs</label>
+
+                    <div class="input-with-button">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Ex: C:\Users\Usuario\Desktop\Arquivos PDF"
+                               @bind="Modelo.Caminho_Pasta_Origem" />
+
+                        <button class="btn-secondary" type="button" @onclick="Procurar_Pasta">
+                            Procurar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group form-full">
+                    <label>Como deseja nomear os PDFs unificados?</label>
+
+                    <div class="radio-card-group">
+
+                        <label class="radio-card @(Modelo.Tipo_Nome_Arquivo == "Nome" ? "selected" : "")">
+                            <input type="radio"
+                                   name="tipoNomeArquivo"
+                                   checked="@(Modelo.Tipo_Nome_Arquivo == "Nome")"
+                                   @onchange="@(() => Modelo.Tipo_Nome_Arquivo = "Nome")" />
+
+                            <div>
+                                <strong>Somente nome</strong>
+                                <span>Ex: Amanda.pdf</span>
+                            </div>
+                        </label>
+
+                        <label class="radio-card @(Modelo.Tipo_Nome_Arquivo == "NomeData" ? "selected" : "")">
+                            <input type="radio"
+                                   name="tipoNomeArquivo"
+                                   checked="@(Modelo.Tipo_Nome_Arquivo == "NomeData")"
+                                   @onchange="@(() => Modelo.Tipo_Nome_Arquivo = "NomeData")" />
+
+                            <div>
+                                <strong>Nome + data</strong>
+                                <span>Ex: Amanda - 05-2026.pdf</span>
+                            </div>
+                        </label>
+
+                    </div>
+                </div>
+                @if (Mostrar_Campos_Data_Nome)
+                {
+                    <div class="form-group form-full">
+                        <label>Quais partes da data deseja colocar no nome?</label>
+
+                        <div class="date-options-grid">
+
+                            <label class="date-option-card @(Modelo.Nome_Com_Dia ? "selected" : "")">
+                                <input type="checkbox" @bind="Modelo.Nome_Com_Dia" />
+
+                                <div>
+                                    <strong>Dia</strong>
+                                    <span>Inclui o dia no nome do arquivo.</span>
+                                </div>
+                            </label>
+
+                            <label class="date-option-card @(Modelo.Nome_Com_Mes ? "selected" : "")">
+                                <input type="checkbox" @bind="Modelo.Nome_Com_Mes" />
+
+                                <div>
+                                    <strong>Mês</strong>
+                                    <span>Inclui o mês no nome do arquivo.</span>
+                                </div>
+                            </label>
+
+                            <label class="date-option-card @(Modelo.Nome_Com_Ano ? "selected" : "")">
+                                <input type="checkbox" @bind="Modelo.Nome_Com_Ano" />
+
+                                <div>
+                                    <strong>Ano</strong>
+                                    <span>Inclui o ano no nome do arquivo.</span>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-secondary" @onclick="Testar_Unificacao">
+                    Testar unificação
+                </button>
+
+                <button class="btn-primary" @onclick="UnificarArquivos">
+                    Unificar PDFs
+                </button>
+
+                <button class="btn-cancel" @onclick="Cancelar">
+                    Cancelar
+                </button>
+            </div>
+
+        </div>
+
+        <div class="status-grid">
+
+            <div class="status-card">
+                <span class="status-number">@Modelo.Arquivos_Encontrados</span>
+                <span class="status-label">PDFs encontrados</span>
+            </div>
+
+            <div class="status-card">
+                <span class="status-number">@Modelo.Arquivos_Unificados</span>
+                <span class="status-label">PDFs unificados</span>
+            </div>
+
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Modelo.Caminho_Arquivo_Final))
+        {
+            <div class="organizador-card">
+                <h3>Arquivo gerado</h3>
+                <p>@Modelo.Caminho_Arquivo_Final</p>
+            </div>
+        }
+
+        @if (Modelo.Lista_Pastas_Ignoradas.Any())
+{
+    <div class="organizador-card">
+        <h3>Pastas ignoradas</h3>
+
+        <p>
+            Foram encontradas @Modelo.Lista_Pastas_Ignoradas.Count pasta(s) que não foram unificadas.
+        </p>
+
+        <div class="ignored-list">
+            @foreach (string pastaIgnorada in Modelo.Lista_Pastas_Ignoradas)
+            {
+                <div class="ignored-item">
+                    @pastaIgnorada
+                </div>
+            }
+        </div>
+    </div>
+}
+
+    </div>
+
+    @if (Mostrar_Popup)
+    {
+        <div class="popup-overlay">
+            <div class="popup-card">
+                <h3>Atenção</h3>
+
+                <p>@Mensagem_Popup</p>
+
+                <button class="btn-primary" @onclick="Fechar_Popup">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    }
+
+</div>
